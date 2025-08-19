@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> de Predicado - Slide Animado</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, 
+                #667eea 0%, 
+                #764ba2 20%, 
+                #f093fb 40%, 
+                #f5576c 60%, 
+                #4facfe 80%, 
+                #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .slide-container {
+            width: 1400px;
+            max-width: 95vw;
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.25) 0%, 
+                rgba(255, 255, 255, 0.1) 100%);
+            border-radius: 30px;
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.37),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 50px;
+            position: relative;
+        }
+
+        .title {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, 
+                #667eea 0%, 
+                #764ba2 25%, 
+                #f093fb 50%, 
+                #f5576c 75%, 
+                #4facfe 100%);
+            background-size: 200% 200%;
+            animation: gradientText 3s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 50px;
+            text-align: center;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: titleEntrance 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s forwards,
+                       gradientText 3s ease infinite 2s;
+        }
+
+        @keyframes gradientText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes titleEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(-80px) scale(0.6) rotateX(90deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotateX(0deg);
+            }
+        }
+
+        .predicates-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .predicate-card {
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.3) 0%, 
+                rgba(255, 255, 255, 0.15) 100%);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            text-align: center;
+            opacity: 0;
+            animation: cardSlideIn 1.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .predicate-card:nth-child(1) { animation-delay: 1s; }
+        .predicate-card:nth-child(2) { animation-delay: 1.3s; }
+        .predicate-card:nth-child(3) { animation-delay: 1.6s; }
+
+        @keyframes cardSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(100px) scale(0.8) rotateX(45deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotateX(0deg);
+            }
+        }
+
+        .predicate-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 
+                0 15px 40px rgba(31, 38, 135, 0.4),
+                0 5px 20px rgba(240, 147, 251, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .predicate-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2), 
+                transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        .predicate-card:nth-child(1)::before { animation-delay: 2.5s; }
+        .predicate-card:nth-child(2)::before { animation-delay: 3s; }
+        .predicate-card:nth-child(3)::before { animation-delay: 3.5s; }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .predicate-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .predicate-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .predicate-card:hover .predicate-image {
+            transform: scale(1.05);
+        }
+
+        .predicate-description {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.6;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: 500;
+        }
+
+        .predicate-example {
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.4) 0%, 
+                rgba(255, 255, 255, 0.2) 100%);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            margin-top: 15px;
+            font-style: italic;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .next-button {
+            background: linear-gradient(135deg, 
+                #667eea 0%, 
+                #764ba2 25%, 
+                #f093fb 50%, 
+                #f5576c 75%, 
+                #4facfe 100%);
+            background-size: 300% 300%;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 50px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: buttonEntrance 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) 2.5s forwards,
+                       buttonGradient 4s ease infinite 3.7s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes buttonEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8) rotate(10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+        }
+
+        @keyframes buttonGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .next-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.3), 
+                transparent);
+            transition: left 0.6s ease;
+        }
+
+        .next-button:hover::before {
+            left: 100%;
+        }
+
+        .next-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 15px 40px rgba(31, 38, 135, 0.6),
+                0 5px 20px rgba(240, 147, 251, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .arrow {
+            transition: transform 0.3s ease;
+            font-size: 1.3rem;
+        }
+
+        .next-button:hover .arrow {
+            transform: translateX(5px);
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        /* Partículas flutuantes */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .particle:nth-child(1) {
+            width: 15px;
+            height: 15px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            top: 8%;
+            left: 12%;
+            animation: float1 7s ease-in-out infinite;
+        }
+
+        .particle:nth-child(2) {
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            top: 75%;
+            left: 88%;
+            animation: float2 9s ease-in-out infinite;
+        }
+
+        .particle:nth-child(3) {
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(45deg, #a8edea, #fed6e3);
+            top: 25%;
+            left: 92%;
+            animation: float3 6s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); 
+            }
+            25% { 
+                transform: translateY(-15px) translateX(10px) rotate(90deg) scale(1.2); 
+            }
+            50% { 
+                transform: translateY(-8px) translateX(-8px) rotate(180deg) scale(0.8); 
+            }
+            75% { 
+                transform: translateY(12px) translateX(15px) rotate(270deg) scale(1.1); 
+            }
+        }
+
+        @keyframes float2 {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); 
+            }
+            33% { 
+                transform: translateY(20px) translateX(-15px) rotate(120deg) scale(0.9); 
+            }
+            66% { 
+                transform: translateY(-12px) translateX(8px) rotate(240deg) scale(1.3); 
+            }
+        }
+
+        @keyframes float3 {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); 
+            }
+            50% { 
+                transform: translateY(-25px) translateX(20px) rotate(180deg) scale(1.1); 
+            }
+        }
+
+        /* Responsividade */
+        @media (max-width: 1200px) {
+            .predicates-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .title {
+                font-size: 3rem;
+            }
+            
+            .slide-container {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .predicate-title {
+                font-size: 1.5rem;
+            }
+            
+            .predicate-image {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+
+        <h1 class="title">Conceitos de Predicado</h1>
+
+        <div class="predicates-grid">
+            <div class="predicate-card">
+                <h2 class="predicate-title">Predicado Verbal</h2>
+                <img src="imgs/predicadoverbal.jpg" alt="Predicado Verbal" class="predicate-image">
+                <p class="predicate-description">
+                    Indica uma ação, sendo constituído por um núcleo, que é um verbo nocional (verbo que indica uma ação). Nesse caso, não há presença de predicativo do sujeito, por exemplo:
+                </p>
+                <div class="predicate-example">
+                    "O menino <strong>correu</strong> no parque."
+                </div>
+            </div>
+
+            <div class="predicate-card">
+                <h2 class="predicate-title">Predicado Nominal</h2>
+                <img src="imgs/predicadonominal.jpg" alt="Predicado Nominal" class="predicate-image">
+                <p class="predicate-description">
+                    Indica estado ou qualidade, sendo constituído por um verbo de ligação (verbo que indica estado) e o predicativo do sujeito (complementa o sujeito atribuindo-lhe uma qualidade). Há somente um núcleo, caracterizado por um nome (substantivo ou adjetivo), por exemplo:
+                </p>
+                <div class="predicate-example">
+                    "A menina <strong>é inteligente</strong>."
+                </div>
+            </div>
+
+            <div class="predicate-card">
+                <h2 class="predicate-title">Predicado Verbo-Nominal</h2>
+                <img src="imgs/predicadoverbonominal.jpg" alt="Predicado Verbo-Nominal" class="predicate-image">
+                <p class="predicate-description">
+                    Ao mesmo tempo que indica ação do sujeito, esse tipo de predicado informa sua qualidade ou estado, sendo constituído por dois núcleos: um nome e um verbo. Nesse caso, há presença de predicativo do sujeito ou predicativo do objeto (complementa o objeto direto ou indireto, atribuindo-lhes uma característica), por exemplo:
+                </p>
+                <div class="predicate-example">
+                    "Os alunos <strong>saíram felizes</strong> da escola."
+                </div>
+            </div>
+        </div>
+
+        <div class="button-container">
+            <a href="conceitos.html" class="next-button">
+                Próximo Slide
+                <span class="arrow">→</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

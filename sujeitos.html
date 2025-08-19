@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipos de Sujeito - Slide Animado</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, 
+                #667eea 0%, 
+                #764ba2 20%, 
+                #f093fb 40%, 
+                #f5576c 60%, 
+                #4facfe 80%, 
+                #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .slide-container {
+            width: 1400px;
+            max-width: 95vw;
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.25) 0%, 
+                rgba(255, 255, 255, 0.1) 100%);
+            border-radius: 30px;
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.37),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 50px;
+            position: relative;
+        }
+
+        .title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, 
+                #667eea 0%, 
+                #764ba2 25%, 
+                #f093fb 50%, 
+                #f5576c 75%, 
+                #4facfe 100%);
+            background-size: 200% 200%;
+            animation: gradientText 3s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            text-align: center;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: titleEntrance 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s forwards,
+                       gradientText 3s ease infinite 2s;
+        }
+
+        @keyframes gradientText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes titleEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(-80px) scale(0.6) rotateX(90deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotateX(0deg);
+            }
+        }
+
+        .content-section {
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.3) 0%, 
+                rgba(255, 255, 255, 0.15) 100%);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: slideInUp 1.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.2s forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2), 
+                transparent);
+            animation: shimmer 2s infinite 2.5s;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes slideInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(100px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .definition-text {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.8;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .type-card {
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.35) 0%, 
+                rgba(255, 255, 255, 0.15) 100%);
+            backdrop-filter: blur(12px);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(31, 38, 135, 0.15);
+            opacity: 0;
+            animation: cardPop 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .type-card:nth-child(1) { animation-delay: 1.8s; }
+        .type-card:nth-child(2) { animation-delay: 2.0s; }
+        .type-card:nth-child(3) { animation-delay: 2.2s; }
+        .type-card:nth-child(4) { animation-delay: 2.4s; }
+        .type-card:nth-child(5) { animation-delay: 2.6s; }
+
+        @keyframes cardPop {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.5) rotate(10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+        }
+
+        .type-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 
+                0 15px 35px rgba(31, 38, 135, 0.3),
+                0 5px 15px rgba(240, 147, 251, 0.2);
+        }
+
+        .type-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.15), 
+                transparent);
+            transition: left 0.6s ease;
+        }
+
+        .type-card:hover::before {
+            left: 100%;
+        }
+
+        .type-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+            animation: iconFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-5px) scale(1.1); }
+        }
+
+        .type-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-transform: capitalize;
+        }
+
+        .type-description {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            line-height: 1.4;
+        }
+
+        .next-button {
+            background: linear-gradient(135deg, 
+                #667eea 0%, 
+                #764ba2 25%, 
+                #f093fb 50%, 
+                #f5576c 75%, 
+                #4facfe 100%);
+            background-size: 300% 300%;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 50px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: buttonEntrance 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) 3s forwards,
+                       buttonGradient 4s ease infinite 4.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes buttonEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8) rotate(10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+        }
+
+        @keyframes buttonGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .next-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.3), 
+                transparent);
+            transition: left 0.6s ease;
+        }
+
+        .next-button:hover::before {
+            left: 100%;
+        }
+
+        .next-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 15px 40px rgba(31, 38, 135, 0.6),
+                0 5px 20px rgba(240, 147, 251, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .arrow {
+            transition: transform 0.3s ease;
+            font-size: 1.3rem;
+        }
+
+        .next-button:hover .arrow {
+            transform: translateX(5px);
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        /* Partículas flutuantes */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .particle:nth-child(1) {
+            width: 15px;
+            height: 15px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            top: 8%;
+            left: 12%;
+            animation: float1 7s ease-in-out infinite;
+        }
+
+        .particle:nth-child(2) {
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            top: 75%;
+            left: 88%;
+            animation: float2 9s ease-in-out infinite;
+        }
+
+        .particle:nth-child(3) {
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(45deg, #a8edea, #fed6e3);
+            top: 25%;
+            left: 92%;
+            animation: float3 6s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); 
+            }
+            25% { 
+                transform: translateY(-15px) translateX(10px) rotate(90deg) scale(1.2); 
+            }
+            50% { 
+                transform: translateY(-8px) translateX(-8px) rotate(180deg) scale(0.8); 
+            }
+            75% { 
+                transform: translateY(12px) translateX(15px) rotate(270deg) scale(1.1); 
+            }
+        }
+
+        @keyframes float2 {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); 
+            }
+            33% { 
+                transform: translateY(20px) translateX(-15px) rotate(120deg) scale(0.9); 
+            }
+            66% { 
+                transform: translateY(-12px) translateX(8px) rotate(240deg) scale(1.3); 
+            }
+        }
+
+        @keyframes float3 {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); 
+            }
+            50% { 
+                transform: translateY(-25px) translateX(20px) rotate(180deg) scale(1.1); 
+            }
+        }
+
+        /* Responsividade */
+        @media (max-width: 1200px) {
+            .types-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+            }
+            
+            .title {
+                font-size: 3.5rem;
+            }
+            
+            .slide-container {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.8rem;
+            }
+            
+            .definition-text {
+                font-size: 1.2rem;
+            }
+            
+            .types-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+
+        <h1 class="title">Sujeito</h1>
+
+        <div class="content-section">
+            <p class="definition-text">
+                Ao lado do predicado, o <strong>sujeito</strong> é um termo essencial da oração que caracteriza o agente da ação. Ele é classificado em <strong>5 tipos</strong>:
+            </p>
+
+            <div class="types-grid">
+                <div class="type-card">
+                    <span class="type-icon">👤</span>
+                    <div class="type-name">Simples</div>
+                    <div class="type-description">Possui apenas um núcleo</div>
+                </div>
+
+                <div class="type-card">
+                    <span class="type-icon">👥</span>
+                    <div class="type-name">Composto</div>
+                    <div class="type-description">Possui dois ou mais núcleos</div>
+                </div>
+
+                <div class="type-card">
+                    <span class="type-icon">👻</span>
+                    <div class="type-name">Oculto</div>
+                    <div class="type-description">Não aparece na oração, mas pode ser identificado</div>
+                </div>
+
+                <div class="type-card">
+                    <span class="type-icon">❓</span>
+                    <div class="type-name">Indeterminado</div>
+                    <div class="type-description">Não é possível identificar quem pratica a ação</div>
+                </div>
+
+                <div class="type-card">
+                    <span class="type-icon">❌</span>
+                    <div class="type-name">Inexistente</div>
+                    <div class="type-description">Não há agente da ação (orações sem sujeito)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-container">
+            <a href="final.html" class="next-button">
+                Próximo Slide
+                <span class="arrow">→</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

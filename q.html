@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predicado Verbal - Exemplos</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, 
+                #667eea 0%, 
+                #764ba2 25%, 
+                #f093fb 50%, 
+                #f5576c 75%, 
+                #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .slide-container {
+            width: 1200px;
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.25) 0%, 
+                rgba(255, 255, 255, 0.1) 100%);
+            border-radius: 30px;
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.37),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Partículas flutuantes */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .particle:nth-child(1) {
+            width: 15px;
+            height: 15px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            top: 5%;
+            left: 10%;
+            animation: float1 8s ease-in-out infinite;
+        }
+
+        .particle:nth-child(2) {
+            width: 25px;
+            height: 25px;
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            top: 20%;
+            right: 15%;
+            animation: float2 10s ease-in-out infinite;
+        }
+
+        .particle:nth-child(3) {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, #a8edea, #fed6e3);
+            bottom: 10%;
+            left: 20%;
+            animation: float3 9s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            50% { transform: translateX(-40px) rotate(180deg); }
+        }
+
+        @keyframes float3 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(20px, -25px) rotate(180deg); }
+        }
+
+        .title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, 
+                #667eea 0%, 
+                #764ba2 25%, 
+                #f093fb 50%, 
+                #f5576c 75%, 
+                #4facfe 100%);
+            background-size: 200% 200%;
+            animation: gradientText 3s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            opacity: 0;
+            animation: titleEntrance 1.2s ease 0.3s forwards, gradientText 3s ease infinite 1.5s;
+        }
+
+        @keyframes gradientText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes titleEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 500;
+            opacity: 0;
+            animation: slideIn 1s ease 0.8s forwards;
+        }
+
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .definition {
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.3) 0%, 
+                rgba(255, 255, 255, 0.15) 100%);
+            backdrop-filter: blur(15px);
+            padding: 25px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1.3s forwards;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .definition h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .definition p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .example-card {
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.25) 0%, 
+                rgba(255, 255, 255, 0.1) 100%);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            animation: cardEntrance 0.8s ease forwards;
+        }
+
+        .example-card:nth-child(1) { animation-delay: 1.8s; }
+        .example-card:nth-child(2) { animation-delay: 2.0s; }
+        .example-card:nth-child(3) { animation-delay: 2.2s; }
+        .example-card:nth-child(4) { animation-delay: 2.4s; }
+        .example-card:nth-child(5) { animation-delay: 2.6s; }
+
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .example-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 
+                0 20px 40px rgba(31, 38, 135, 0.3),
+                0 10px 20px rgba(240, 147, 251, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .sentence {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 12px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            line-height: 1.4;
+        }
+
+        .verb-highlight {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background-color: rgba(102, 126, 234, 0.2);
+            background-clip: padding-box;
+            color: white;
+        }
+
+        .explanation {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, 
+                #667eea 0%, 
+                #764ba2 25%, 
+                #f093fb 50%, 
+                #f5576c 75%, 
+                #4facfe 100%);
+            background-size: 300% 300%;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            animation: navEntrance 1s ease 3s forwards, buttonGradient 4s ease infinite 4s;
+        }
+
+        @keyframes navEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes buttonGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .nav-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 15px 40px rgba(31, 38, 135, 0.6),
+                0 5px 20px rgba(240, 147, 251, 0.4);
+        }
+
+        .icon {
+            font-size: 1.2rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 1300px) {
+            .slide-container {
+                width: 95vw;
+                padding: 40px;
+            }
+
+            .title {
+                font-size: 2.8rem;
+            }
+
+            .examples-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .title {
+                font-size: 2.2rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+
+        <h1 class="title">Predicado Verbal</h1>
+        <h2 class="subtitle">Exemplos Práticos</h2>
+
+        <div class="definition">
+            <h3>O que é Predicado Verbal?</h3>
+            <p>O predicado verbal é formado por um <strong>verbo significativo</strong> (transitivo ou intransitivo) como núcleo. Expressa uma ação, estado ou fenômeno da natureza realizada pelo sujeito.</p>
+        </div>
+
+        <div class="examples-grid">
+            <div class="example-card">
+                <img src="imgs/aluno.jpg" alt="Aluno estudando" class="card-image">
+                <div class="card-content">
+                    <div class="sentence">O aluno <span class="verb-highlight">estuda</span> matemática.</div>
+                    <div class="explanation">Verbo transitivo direto - O aluno pratica a ação de estudar</div>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <img src="imgs/atleta.jpg" alt="Atleta correndo" class="card-image">
+                <div class="card-content">
+                    <div class="sentence">O atleta <span class="verb-highlight">corre</span> no campeonato.</div>
+                    <div class="explanation">Verbo intransitivo - O atleta realiza a ação de correr</div>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <img src="imgs/céu.jpg" alt="Céu com chuva" class="card-image">
+                <div class="card-content">
+                    <div class="sentence"><span class="verb-highlight">Choveu</span> forte ontem.</div>
+                    <div class="explanation">Verbo impessoal - Fenômeno da natureza sem sujeito determinado</div>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <img src="imgs/gato.jpg" alt="Gato dormindo" class="card-image">
+                <div class="card-content">
+                    <div class="sentence">O gato <span class="verb-highlight">dorme</span> no sofá.</div>
+                    <div class="explanation">Verbo intransitivo - O gato executa a ação de dormir</div>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <img src="imgs/professor.jpg" alt="Professor ensinando" class="card-image">
+                <div class="card-content">
+                    <div class="sentence">O professor <span class="verb-highlight">ensina</span> português.</div>
+                    <div class="explanation">Verbo transitivo direto - O professor pratica a ação de ensinar</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <a href="index.html" class="nav-button">
+                <span class="icon">←</span>
+                Voltar
+            </a>
+            <a href="predicados.html" class="nav-button">
+                Conceitos
+                <span class="icon">→</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

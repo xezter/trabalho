@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O que é Predicado? - Slide Animado</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, 
+                #667eea 0%, 
+                #764ba2 20%, 
+                #f093fb 40%, 
+                #f5576c 60%, 
+                #4facfe 80%, 
+                #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .slide-container {
+            width: 1200px;
+            height: 675px;
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.25) 0%, 
+                rgba(255, 255, 255, 0.1) 100%);
+            border-radius: 30px;
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.37),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            position: relative;
+            padding: 50px;
+        }
+
+        /* Partículas flutuantes coloridas */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .particle:nth-child(1) {
+            width: 15px;
+            height: 15px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            top: 8%;
+            left: 12%;
+            animation: float1 7s ease-in-out infinite;
+        }
+
+        .particle:nth-child(2) {
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            top: 75%;
+            left: 88%;
+            animation: float2 9s ease-in-out infinite;
+        }
+
+        .particle:nth-child(3) {
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(45deg, #a8edea, #fed6e3);
+            top: 25%;
+            left: 92%;
+            animation: float3 6s ease-in-out infinite;
+        }
+
+        .particle:nth-child(4) {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, #ffecd2, #fcb69f);
+            top: 85%;
+            left: 8%;
+            animation: float1 8s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); 
+            }
+            25% { 
+                transform: translateY(-15px) translateX(10px) rotate(90deg) scale(1.2); 
+            }
+            50% { 
+                transform: translateY(-8px) translateX(-8px) rotate(180deg) scale(0.8); 
+            }
+            75% { 
+                transform: translateY(12px) translateX(15px) rotate(270deg) scale(1.1); 
+            }
+        }
+
+        @keyframes float2 {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); 
+            }
+            33% { 
+                transform: translateY(20px) translateX(-15px) rotate(120deg) scale(0.9); 
+            }
+            66% { 
+                transform: translateY(-12px) translateX(8px) rotate(240deg) scale(1.3); 
+            }
+        }
+
+        @keyframes float3 {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px) rotate(0deg) scale(1); 
+            }
+            50% { 
+                transform: translateY(-25px) translateX(20px) rotate(180deg) scale(1.1); 
+            }
+        }
+
+        .title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, 
+                #667eea 0%, 
+                #764ba2 25%, 
+                #f093fb 50%, 
+                #f5576c 75%, 
+                #4facfe 100%);
+            background-size: 200% 200%;
+            animation: gradientText 3s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: titleEntrance 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s forwards,
+                       gradientText 3s ease infinite 2s;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        @keyframes gradientText {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes titleEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(-80px) scale(0.6) rotateX(90deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotateX(0deg);
+            }
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+            height: 100%;
+            align-items: start;
+            margin-bottom: 30px;
+        }
+
+        .definition-section {
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.3) 0%, 
+                rgba(255, 255, 255, 0.15) 100%);
+            backdrop-filter: blur(15px);
+            padding: 35px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            opacity: 0;
+            animation: slideInLeft 1.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.2s forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .definition-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2), 
+                transparent);
+            animation: shimmer 2s infinite 2.5s;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes slideInLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-100px) rotateY(-45deg) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) rotateY(0deg) scale(1);
+            }
+        }
+
+        .definition-title {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .definition-icon {
+            font-size: 2.5rem;
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            50% { transform: translateY(-8px) rotate(10deg) scale(1.1); }
+        }
+
+        .definition-text {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.8;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: 500;
+        }
+
+        .example-section {
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.25) 0%, 
+                rgba(255, 255, 255, 0.12) 100%);
+            backdrop-filter: blur(15px);
+            padding: 35px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            opacity: 0;
+            animation: slideInRight 1.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.8s forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .example-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.15), 
+                transparent);
+            animation: shimmer 2.5s infinite 3.2s;
+        }
+
+        @keyframes slideInRight {
+            0% {
+                opacity: 0;
+                transform: translateX(100px) rotateY(45deg) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) rotateY(0deg) scale(1);
+            }
+        }
+
+        .example-title {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .example-icon {
+            font-size: 2.5rem;
+            animation: iconSpin 3s ease-in-out infinite;
+        }
+
+        @keyframes iconSpin {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.1); }
+            50% { transform: rotate(180deg) scale(0.9); }
+            75% { transform: rotate(270deg) scale(1.05); }
+        }
+
+        .sentence-container {
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.4) 0%, 
+                rgba(255, 255, 255, 0.2) 100%);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            margin-bottom: 20px;
+            box-shadow: 0 4px 16px rgba(31, 38, 135, 0.15);
+        }
+
+        .sentence {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.95);
+            text-align: center;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 15px;
+        }
+
+        .subject {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-weight: 700;
+            box-shadow: 0 4px 8px rgba(79, 172, 254, 0.3);
+            display: inline-block;
+            animation: subjectPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes subjectPulse {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 4px 8px rgba(79, 172, 254, 0.3); 
+            }
+            50% { 
+                transform: scale(1.05); 
+                box-shadow: 0 6px 12px rgba(79, 172, 254, 0.5); 
+            }
+        }
+
+        .predicate {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-weight: 700;
+            box-shadow: 0 4px 8px rgba(240, 147, 251, 0.3);
+            display: inline-block;
+            animation: predicatePulse 2s ease-in-out infinite 1s;
+        }
+
+        @keyframes predicatePulse {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 4px 8px rgba(240, 147, 251, 0.3); 
+            }
+            50% { 
+                transform: scale(1.05); 
+                box-shadow: 0 6px 12px rgba(240, 147, 251, 0.5); 
+            }
+        }
+
+        .explanation {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            font-style: italic;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .visual-examples {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .visual-card {
+            flex: 1;
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.35) 0%, 
+                rgba(255, 255, 255, 0.15) 100%);
+            backdrop-filter: blur(12px);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(31, 38, 135, 0.1);
+            opacity: 0;
+            animation: cardPop 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        .visual-card:nth-child(1) { animation-delay: 2.5s; }
+        .visual-card:nth-child(2) { animation-delay: 2.8s; }
+
+        @keyframes cardPop {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.5) rotate(10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+        }
+
+        .visual-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            display: block;
+            animation: iconFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .visual-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .decorative-book {
+            position: absolute;
+            bottom: 20px;
+            left: 30px;
+            font-size: 3rem;
+            opacity: 0.4;
+            animation: bookFloat 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+        }
+
+        @keyframes bookFloat {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg); 
+                opacity: 0.4;
+            }
+            50% { 
+                transform: translateY(-15px) rotate(5deg); 
+                opacity: 0.6;
+            }
+        }
+
+        .decorative-pencil {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 3rem;
+            opacity: 0.4;
+            animation: pencilSway 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+        }
+
+        @keyframes pencilSway {
+            0%, 100% { 
+                transform: rotate(0deg) scale(1); 
+                opacity: 0.4;
+            }
+            33% { 
+                transform: rotate(10deg) scale(1.1); 
+                opacity: 0.6;
+            }
+            66% { 
+                transform: rotate(-8deg) scale(0.95); 
+                opacity: 0.5;
+            }
+        }
+
+        /* Botão de navegação */
+        .next-button {
+            background: linear-gradient(135deg, 
+                #667eea 0%, 
+                #764ba2 25%, 
+                #f093fb 50%, 
+                #f5576c 75%, 
+                #4facfe 100%);
+            background-size: 300% 300%;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 50px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            opacity: 0;
+            animation: buttonEntrance 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) 3.5s forwards,
+                       buttonGradient 4s ease infinite 4.7s;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            align-self: center;
+            margin-top: 20px;
+        }
+
+        @keyframes buttonEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8) rotate(10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+        }
+
+        @keyframes buttonGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .next-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.3), 
+                transparent);
+            transition: left 0.6s ease;
+        }
+
+        .next-button:hover::before {
+            left: 100%;
+        }
+
+        .next-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 15px 40px rgba(31, 38, 135, 0.6),
+                0 5px 20px rgba(240, 147, 251, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .next-button:active {
+            transform: translateY(-2px) scale(1.02);
+            transition: all 0.1s ease;
+        }
+
+        .arrow {
+            transition: transform 0.3s ease;
+            font-size: 1.3rem;
+        }
+
+        .next-button:hover .arrow {
+            transform: translateX(5px);
+        }
+
+        /* Bordas animadas */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 30px;
+            padding: 2px;
+            background: linear-gradient(45deg, 
+                #ff6b6b, #4ecdc4, #45b7d1, #96c93d, #ffeaa7, #fab1a0, #fd79a8, #6c5ce7);
+            background-size: 400% 400%;
+            animation: gradientBorder 4s ease infinite;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            z-index: -1;
+        }
+
+        @keyframes gradientBorder {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Responsividade */
+        @media (max-width: 1300px) {
+            .slide-container {
+                width: 95vw;
+                height: auto;
+                min-height: 85vh;
+                padding: 30px;
+            }
+
+            .title {
+                font-size: 3.5rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .next-button {
+                font-size: 1.1rem;
+                padding: 16px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+
+        <div class="decorative-book">📖</div>
+        <div class="decorative-pencil">✏️</div>
+
+        <h1 class="title">O que é Predicado?</h1>
+
+        <div class="content-grid">
+            <div class="definition-section">
+                <h2 class="definition-title">
+                    <span class="definition-icon">💡</span>
+                    Definição
+                </h2>
+                <p class="definition-text">
+                    O <strong>predicado</strong> é a parte da oração que contém o verbo e traz a informação sobre o sujeito. É tudo aquilo que se declara a respeito do sujeito da oração.
+                </p>
+            </div>
+
+            <div class="example-section">
+                <h2 class="example-title">
+                    <span class="example-icon">🎯</span>
+                    Exemplo Prático
+                </h2>
+
+                <div class="sentence-container">
+                    <div class="sentence">
+                        <span class="subject">O aluno</span> <span class="predicate">estuda todos os dias</span>
+                    </div>
+                    <div class="explanation">
+                        Predicado: <em>estuda todos os dias</em>
+                    </div>
+                </div>
+
+                <div class="visual-examples">
+                    <div class="visual-card">
+                        <span class="visual-icon">👨‍🎓</span>
+                        <div class="visual-label">Sujeito<br>(Quem?)</div>
+                    </div>
+                    <div class="visual-card">
+                        <span class="visual-icon">📚</span>
+                        <div class="visual-label">Predicado<br>(O que faz?)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="sujeitos.html" class="next-button">
+            Próximo Slide
+            <span class="arrow">→</span>
+        </a>
+    </div>
+</body>
+</html>
